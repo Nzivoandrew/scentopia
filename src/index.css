@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 4%;
+    --foreground: 40 20% 94%;
+    --card: 220 14% 6%;
+    --card-foreground: 40 20% 94%;
+    --popover: 220 14% 6%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 42 38% 61%;
+    --primary-foreground: 220 14% 4%;
+    --secondary: 0 38% 29%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 35 10% 68%;
+    --accent: 42 38% 61%;
+    --accent-foreground: 220 14% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 42 38% 61%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0B0C0F] text-[#F4F1EA] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  
+  .text-gold {
+    color: #C8A86E;
+  }
+  
+  .bg-gold {
+    background-color: #C8A86E;
+  }
+  
+  .border-gold {
+    border-color: #C8A86E;
+  }
+  
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.55) 100%);
+  }
+  
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .btn-gold {
+    @apply px-6 py-3 border border-[#C8A86E] text-[#C8A86E] rounded-full transition-all duration-300;
+  }
+  
+  .btn-gold:hover {
+    @apply bg-[#C8A86E] text-[#0B0C0F];
+  }
+  
+  .btn-gold-filled {
+    @apply px-6 py-3 bg-[#C8A86E] text-[#0B0C0F] rounded-full transition-all duration-300;
+  }
+  
+  .btn-gold-filled:hover {
+    @apply bg-[#D4B87A] transform -translate-y-0.5;
+  }
+  
+  .card-dark {
+    @apply bg-[rgba(11,12,15,0.7)] backdrop-blur-md rounded-xl;
+  }
+  
+  .section-pinned {
+    @apply relative w-screen h-screen overflow-hidden;
+  }
+  
+  .scroll-hint {
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-8px);
+    }
+    60% {
+      transform: translateY(-4px);
+    }
+  }
+  
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0C0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2d35;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d45;
+}
+
+/* Selection */
+::selection {
+  background: rgba(200, 168, 110, 0.3);
+  color: #F4F1EA;
+}
